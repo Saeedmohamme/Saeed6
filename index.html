@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة سعيد باوزير</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E❄️%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c2a3a">
+<meta name="description" content="حاسبة غرف التبريد والتجميد: الحمل التبريدي، ألواح البنل، الزوايا، اليو جنل، الصاج المبزر، الكمبروسر، شحنة الغاز، الدائرة الكهربائية والأسعار التقريبية - تطوير سعيد باوزير">
+<meta property="og:title" content="حاسبة سعيد باوزير لغرف التبريد والتجميد">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2a3a;--frost:#eaf4f8;--card:#fff;--line:#c9dde6;--steel:#58798a;--cy:#0a7a99;--warn:#b4501a;--ok:#1b7a4b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--frost);color:var(--ink);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:28px 18px 22px}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;color:#b9d3df;max-width:70ch;font-size:.95rem}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.2rem;border-inline-start:4px solid var(--cy);padding-inline-start:10px}
+h3{margin:14px 0 6px;font-size:1rem;color:var(--cy)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:.82rem;color:var(--steel);gap:3px}
+input,select{font:inherit;font-size:.95rem;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);padding-top:20px}
+.chk input{width:auto}
+.room{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px;background:#f9fcfd}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.rh input{max-width:220px;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:9px 16px;background:var(--cy);color:#fff}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button.del{background:#fff;color:var(--warn);border:1px solid var(--warn);padding:5px 10px}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.kpi{background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;min-width:150px}
+.kpi b{display:block;font-size:1.5rem}
+.kpi span{font-size:.8rem;color:#b9d3df}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{background:var(--frost);font-weight:700}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.w{background:#fff3ea;border:1px solid #f0c3a3;color:var(--warn);padding:6px 10px;border-radius:6px;margin:6px 0;font-size:.88rem}
+.note{font-size:.83rem;color:var(--steel)}
+.scroll{overflow-x:auto}
+footer{text-align:center;padding:18px;color:var(--steel);font-size:.9rem}
+footer a{color:var(--cy)}
+@media print{header p,.noprint,.del,#add{display:none!important}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>❄️ حاسبة سعيد باوزير</h1>
+<div style="margin:0 0 8px;color:#b9d3df">لغرف التبريد والتجميد • <a href="tel:+966549983570" style="color:#fff">0549983570</a></div>
+<p>حساب الحمل التبريدي، ألواح البنل، الزوايا، اليو جنل، الصاج المبزر، الكمبروسر والدائرة الكهربائية. الأبعاد المدخلة هي الأبعاد الخارجية (شاملة سماكة البنل) وعرض اللوح 1 متر.</p>
+</header>
+<main>
+<section>
+<h2>الإعدادات العامة</h2>
+<div class="g">
+<label>درجة حرارة الجو (°م)<input type="number" id="amb" value="45" step="1"></label>
+<label>رطوبة الجو (%)<input type="number" id="rh" value="40" min="5" max="100"></label>
+<label>ساعات تشغيل الكمبروسر يومياً<input type="number" id="run" value="18" min="8" max="24"></label>
+<label>نظام الكهرباء<select id="ph"><option value="3">380 فولت ثلاثي الأطوار</option><option value="1">220 فولت أحادي</option></select></label>
+<label>نوع الغاز<select id="gas"><option value="auto">تلقائي</option><option value="R404A">R404A</option><option value="R134a">R134a</option><option value="R449A">R449A</option></select></label>
+<label>التركيب والعمالة (% من المواد)<input type="number" id="lab" value="15" min="0"></label>
+<label>ضريبة القيمة المضافة (%)<input type="number" id="vat" value="15" min="0"></label>
+</div>
+</section>
+
+<section>
+<h2>الغرف</h2>
+<p class="note">لربط غرفتين أو أكثر فعّل «ملاصقة للغرفة السابقة» (جدار مشترك يُحسب مرة واحدة). ولكل غرفة اختر «كمبروسر مستقل» أو انضمّ لمجموعة تشترك في كمبروسر واحد: الغرف التي تختار نفس المجموعة تُحسب على كمبروسر واحد.</p>
+<div id="rooms"></div>
+<button id="add" class="sec">+ إضافة غرفة</button>
+</section>
+
+<section class="noprint"><h2>الأسعار التقريبية (ريال سعودي)</h2>
+<p class="note">أسعار تقديرية افتراضية للسوق وليست أسعار مورد محدد. عدّل أي سعر بما يناسب موردك وستتحدث الإجماليات مباشرة.</p>
+<div class="g" id="prices"></div></section>
+<div id="out"></div>
+
+<section class="noprint"><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></section>
+<section>
+<h2>أسس الحساب</h2>
+<p class="note">الحسابات هندسية تقديرية وتُراجع قبل التنفيذ. معامل توصيل بولي يوريثين 0.022 واط/م·ك مع مقاومة أسطح 0.17؛ إضافة 2 درجة للجدران و8 درجات للسقف لأثر الشمس؛ حرارة الأرض 20–30 م°. تسرب الهواء بطريقة تغيّرات الهواء اليومية مع حساب الرطوبة. حرارة المنتج بالحرارة المحسوسة والكامنة عند التجميد. تُضاف 8% للمراوح و5% للإذابة (فريزر) و10% أمان، وتُقسم على ساعات التشغيل. سعة الكمبروسر بالحصان مأخوذة من سعات تقريبية (فريزر 1.5 / متوسط 3 / عالي 4 كيلوواط لكل حصان) مع تخفيض للجو الحار، وتُطابَق مع جداول الشركة المصنعة قبل الشراء. التيار بمعامل قدرة 0.85 وقاطع 1.5× تيار الكمبروسر. شحنة الغاز تقدَّر بنحو 0.3 كجم لكل كيلوواط مع شحنة خط السائل حسب الطول، وتُضبط فعلياً بالضغوط والسايت جلاس. الأسعار افتراضية قابلة للتعديل.</p>
+</section>
+</main>
+<footer>تطوير <b>سعيد باوزير</b><br><a href="tel:+966549983570">0549983570</a> • <a href="https://wa.me/966549983570">واتساب</a></footer>
+
+<script>
+const PR={none:[0,0,0,0,'بدون منتج'],meat:[3.2,1.7,250,-2,'لحوم'],chick:[3.3,1.7,247,-2.5,'دجاج'],fish:[3.4,1.8,270,-2,'أسماك'],veg:[3.9,2,300,-1,'خضار'],fruit:[3.6,1.9,280,-1.5,'فواكه'],dairy:[3.8,1.9,280,-1.5,'ألبان'],gen:[3,1.6,200,-2,'مواد غذائية عامة']};
+const STD=[.5,.75,1,1.5,2,2.5,3,4,5,6,7.5,10,12,15,20,25,30];
+const BRK=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500];
+const CAB=[[1.5,15],[2.5,21],[4,28],[6,36],[10,50],[16,68],[25,89],[35,110],[50,134],[70,171],[95,207],[120,239],[150,270]];
+const $=id=>document.getElementById(id);
+const f=(x,d=1)=>(+x).toFixed(d);
+const up=(a,v)=>a.find(x=>x>=v)||a[a.length-1];
+const cab=b=>{const c=CAB.find(x=>x[1]>=b);return c?c[0]+' مم²':'أكثر من 150 مم²'};
+const pws=T=>T>=0?.6108*Math.exp(17.27*T/(T+237.3)):.6108*Math.exp(21.875*T/(T+265.5));
+const enth=(T,rh)=>{const pv=rh*pws(T),w=.622*pv/(101.3-pv);return 1.006*T+w*(2501+1.86*T)};
+const GRP={solo:'كمبروسر مستقل',A:'مجموعة A (مشترك)',B:'مجموعة B (مشترك)',C:'مجموعة C (مشترك)',D:'مجموعة D (مشترك)'};
+const def=n=>({nm:'غرفة '+n,L:4,W:3,H:2.8,t:100,T:2,prod:'meat',kg:300,Tin:20,ppl:1,ph:2,lw:8,lh:12,use:1,fl:'panel',dw:1,conn:0,grp:'solo',ln:10});
+let rooms=[def(1)];
+
+function opts(o,v){return o.map(([k,l])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${l}</option>`).join('')}
+function form(r,i){
+const n=(k,l,st='any')=>`<label>${l}<input type="number" data-k="${k}" step="${st}" value="${r[k]}"></label>`;
+const s=(k,l,o)=>`<label>${l}<select data-k="${k}">${opts(o,r[k])}</select></label>`;
+return `<div class="room" data-i="${i}"><div class="rh"><input data-k="nm" value="${r.nm}" aria-label="اسم الغرفة">${rooms.length>1?`<button class="del" data-del="${i}">حذف</button>`:''}</div>
+<div class="g">${n('L','الطول الخارجي (م)','.1')}${n('W','العرض الخارجي (م)','.1')}${n('H','الارتفاع الخارجي (م)','.1')}
+${s('t','سماكة البنل',[[50,'50 مم'],[75,'75 مم'],[100,'100 مم'],[120,'120 مم'],[150,'150 مم']])}
+${n('T','حرارة الغرفة (°م)','1')}
+${s('prod','نوع المنتج',Object.entries(PR).map(([k,v])=>[k,v[4]]))}
+${n('kg','كمية التخزين اليومية (كجم)','10')}${n('Tin','حرارة المنتج عند الدخول (°م)','1')}
+${n('ppl','عدد العمال بالداخل','1')}${n('ph','ساعات بقائهم يومياً','.5')}
+${n('lw','الإضاءة (واط/م²)','1')}${n('lh','ساعات الإضاءة يومياً','1')}
+${s('use','كثرة فتح الباب',[[.7,'قليلة'],[1,'عادية'],[1.4,'كثيرة']])}
+${s('dw','عرض الباب',[[.9,'0.9 م'],[1,'1.0 م'],[1.2,'1.2 م'],[1.5,'1.5 م']])}
+${s('fl','الأرضية',[['panel','ألواح بنل'],['conc','عزل خرساني (بدون بنل)']])}
+${s('grp','الكمبروسر',Object.entries(GRP))}
+${n('ln','طول مواسير الغاز (م)','1')}
+${i>0?`<label class="chk"><input type="checkbox" data-k="conn"${r.conn?' checked':''}> ملاصقة للغرفة السابقة</label>`:''}
+</div></div>`}
+function draw(){$('rooms').innerHTML=rooms.map(form).join('');calc()}
+
+function calcRoom(r,i){
+const A=+$('amb').value,RH=$('rh').value/100,run=+$('run').value||18;
+const t=r.t/1000,L=r.L,W=r.W,H=r.H,pnl=r.fl==='panel';
+const prev=r.conn&&i>0?rooms[i-1]:null,next=rooms[i+1]&&rooms[i+1].conn?rooms[i+1]:null;
+const sh=prev?Math.min(W,prev.W):0,nsh=next?Math.min(W,next.W):0;
+const U=1/(t/.022+.17),Tg=Math.max(20,Math.min(30,A-12));
+const Aw=(2*(L+W)-sh)*H,Ar=L*W;
+const q={};
+q.trans=U*(Aw*(A+2-r.T)+Ar*(A+8-r.T)+Ar*(Tg-r.T));
+q.shared=U*H*(sh*Math.max(0,prev?prev.T-r.T:0)+nsh*Math.max(0,next?next.T-r.T:0));
+const p=PR[r.prod];let kj=0;
+if(p[0]&&r.kg>0){const[c1,c2,Lh,Tf]=p;
+ if(r.T>=Tf)kj=r.kg*c1*Math.max(0,r.Tin-r.T);
+ else if(r.Tin>Tf)kj=r.kg*(c1*(r.Tin-Tf)+Lh+c2*(Tf-r.T));
+ else kj=r.kg*c2*Math.max(0,r.Tin-r.T)}
+q.prod=kj*1000/86400;
+const Li=Math.max(.5,L-2*t),Wi=Math.max(.5,W-2*t),Hi=Math.max(.5,H-t-(pnl?t:0)),Vi=Li*Wi*Hi,Ai=Li*Wi;
+const nAir=Math.max(3,80/Math.sqrt(Vi));
+q.inf=Vi*nAir*1.25*Math.max(0,enth(A,RH)-enth(r.T,r.T<-5?.9:.85))/86400*r.use*1000;
+q.light=r.lw*Ai*r.lh/24;
+q.ppl=r.ppl*Math.max(150,272-6*r.T)*r.ph/24;
+const q24=Object.values(q).reduce((a,b)=>a+b,0)/1000;
+const frz=r.T<-5,fx=1.08+(frz?.05:0);
+const Q=q24*(24/run)*fx*1.1;
+const w=[];
+if(!(L>0&&W>0&&H>0))w.push('أدخل أبعاداً صحيحة.');
+if(r.T<=-15&&r.t<100)w.push('الفريزر يحتاج بنل 100 مم أو أكثر (ويفضّل 120–150 مم عند -25°م).');
+if(r.T<=-5&&r.t<75)w.push('سماكة البنل صغيرة لهذه الحرارة.');
+if(r.T>12)w.push('حرارة الغرفة مرتفعة لغرف التبريد؛ تأكد من القيمة.');
+if(L>12)w.push('الطول أكبر من 12 م: يلزم تجزئة ألواح السقف والأرضية.');
+if(r.prod==='veg'||r.prod==='fruit'||r.prod==='dairy')if(r.T<-2)w.push('الخضار والفواكه والألبان لا تُجمَّد عادة؛ راجع حرارة الغرفة.');
+return{r,i,q,q24,Q,U,Vi,Ai,sh,frz,w,Li,Wi,Hi}}
+
+function bom(c){
+const{r,sh,frz,Ai}=c,L=r.L,W=r.W,H=r.H,t=r.t,pnl=r.fl==='panel',B=[];
+const ds=Math.ceil(r.dw),wp=Math.max(0,2*Math.ceil(L)+2*Math.ceil(W)-(sh?Math.ceil(sh):0)-ds);
+B.push([`بنل جدران ${t}مم`,f(wp*H),'م²']);
+B.push([`بنل سقف ${t}مم`,f(Math.ceil(W)*L),'م²']);
+if(pnl)B.push([`بنل أرضية ${t}مم`,f(Math.ceil(W)*L),'م²']);
+const vc=(4-(sh?2:0))*H,hc=2*(L+W)-sh,uc=Math.max(0,2*(L+W)-r.dw-sh);
+const pack=(a,B)=>Math.ceil(a.reduce((x,y)=>x+y,0)/B-1e-9);
+const bars=a=>pack(a,3),bars6=a=>pack(a,6);
+const wl=(k,l)=>Array(Math.max(0,k)).fill(l),Lc=[L,L].concat(wl(sh?1:2,W));
+const{Li,Wi,Hi}=c;
+B.push(['زوايا خارجية رأسية (قطع 3م)',bars(wl(4-(sh?2:0),H)),'قطعة']);
+B.push(['زوايا خارجية سقف (قطع 3م)',bars(Lc),'قطعة']);
+B.push(['زوايا داخلية رأسية (قطع 6م)',bars6(wl(4,Hi)),'قطعة']);
+B.push(['زوايا داخلية سقف (قطع 6م)',bars6([Li,Li,Wi,Wi]),'قطعة']);
+B.push(['زوايا داخلية أرضية (قطع 6م)',bars6([Li,Math.max(0,Li-r.dw),Wi,Wi]),'قطعة']);
+B.push(['يو جنل قاعدة (قطع 3م)',bars([L,Math.max(0,L-r.dw)].concat(wl(sh?1:2,W))),'قطعة']);
+B.push(['صاج مبزر 1.22×2.44م',chkN(c),'حبة']);
+B.push([`باب ${frz?'فريزر بسخان':'تبريد'} ${r.dw}م × 2م`,1,'باب']);
+const jt=wp*H+Math.ceil(W)*L*(pnl?2:1)+2*hc;
+B.push(['سيليكون (أنبوب 300مل)',Math.ceil(jt/10),'أنبوب']);
+B.push(['فوم بولي يوريثين (عبوة)',Math.ceil(jt/20),'عبوة']);
+B.push(['براغي ذاتية الحفر',Math.ceil((vc+hc+uc+4*Hi+4*(Li+Wi))*4),'قطعة']);
+B.push(['كشاف LED مقاوم للرطوبة 18 واط',Math.max(1,Math.ceil(r.lw*Ai/18)),'قطعة']);
+B.push(['ستارة PVC شرائحية للباب',1,'طقم']);
+B.push(['كنترولر حرارة رقمي مع حساس',1,'قطعة']);
+B.push(['مبخر (دفاعة) '+f(c.Q)+' كيلوواط',1,'قطعة']);
+B.push(['صمام تمدد + سولينويد + فلتر درايير + سايت جلاس',1,'طقم']);
+B.push(['خط تصريف مياه الإذابة'+(frz?' مع سخان':''),1,'طقم']);
+if(frz)B.push(['صمام تعادل ضغط مع سخان',1,'قطعة']);
+return B}
+
+const SH=[1.22,2.44];
+function chkN(c){return Math.ceil(c.Li*c.Wi/(SH[0]*SH[1])-1e-9)}
+function divRows(c){const r=c.r,sh=c.sh,L=r.L,W=r.W,H=r.H,Li=c.Li,Wi=c.Wi,Hi=c.Hi,d=r.dw,w=sh?1:2;
+return [['زوايا خارجية رأسية',(4-(sh?2:0))*H,3,'م'],['زوايا خارجية سقف',2*L+w*W,3,'م'],['زوايا داخلية رأسية',4*Hi,6,'م'],['زوايا داخلية سقف',2*(Li+Wi),6,'م'],['زوايا داخلية أرضية',Li+Math.max(0,Li-d)+2*Wi,6,'م'],['يو جنل قاعدة',L+Math.max(0,L-d)+w*W,3,'م'],['صاج مبزر (مساحة الأرضية الداخلية)',Li*Wi,SH[0]*SH[1],'م²']]}
+const divHtml=c=>`<h3>الكميات بقسمة إجمالي الغرفة على طول الحبة</h3><div class="scroll"><table><tr><th>البند</th><th>الإجمالي المطلوب</th><th>حجم الحبة</th><th>العدد = الإجمالي ÷ الحبة</th></tr>${divRows(c).map(x=>`<tr><td>${x[0]}</td><td class="n">${f(x[1],2)} ${x[3]}</td><td class="n">${f(x[2],x[3]==='م'?0:2)} ${x[3]}</td><td class="n">${Math.ceil(x[1]/x[2]-1e-9)} حبة</td></tr>`).join('')}</table></div>`;
+function pieces(c){const r=c.r,sh=c.sh,L=r.L,W=r.W,H=r.H,R=[];
+const ds=Math.ceil(r.dw),wp=Math.max(0,2*Math.ceil(L)+2*Math.ceil(W)-(sh?Math.ceil(sh):0)-ds);
+const pr=(n,k,l)=>{if(k>0&&l>0)R.push([n,k,+l.toFixed(2),k*l,k*l])};
+const pc=(n,k,l)=>{if(k>0&&l>0.001)R.push([n,k,+l.toFixed(2),k*l,null])};
+pr(`بنل جدران ${r.t}مم`,wp,H);pr(`بنل سقف ${r.t}مم`,Math.ceil(W),L);
+if(r.fl==='panel')pr(`بنل أرضية ${r.t}مم`,Math.ceil(W),L);
+const Li=c.Li,Wi=c.Wi,Hi=c.Hi;
+pc('زاوية خارجية رأسية',4-(sh?2:0),H);pc('زاوية خارجية سقف — جدار الطول',2,L);pc('زاوية خارجية سقف — جدار العرض',sh?1:2,W);
+pc('زاوية داخلية رأسية',4,Hi);pc('زاوية داخلية سقف — جدار الطول',2,Li);pc('زاوية داخلية سقف — جدار العرض',2,Wi);
+pc('زاوية داخلية أرضية — جدار الطول',1,Li);pc('زاوية داخلية أرضية — جدار الباب (الطول − الباب)',1,Math.max(0,Li-r.dw));pc('زاوية داخلية أرضية — جدار العرض',2,Wi);
+pc('يو جنل — جدار الطول',1,L);pc('يو جنل — جدار الباب (الطول − الباب)',1,Math.max(0,L-r.dw));pc('يو جنل — جدار العرض',sh?1:2,W);
+{const n=chkN(c);R.push(['صاج مبزر 1.22م × 2.44م (الأرضية)',n,SH[1],n*SH[1],n*SH[0]*SH[1]])}
+return R}
+const pcRows=R=>R.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${f(x[2],2)}</td><td class="n">${f(x[3],2)}</td><td class="n">${x[4]==null?'—':f(x[4],2)}</td></tr>`).join('');
+const pcHead='<tr><th>القطعة</th><th>العدد (حبة)</th><th>طول الحبة (م)</th><th>إجمالي الأطوال (م)</th><th>المساحة (م²)</th></tr>';
+function group(cs){
+const ph3=$('ph').value==='3',A=+$('amb').value,k=ph3?Math.sqrt(3)*380:220;
+const G={};
+cs.forEach(c=>{const key=c.r.grp==='solo'?'s'+c.i:c.r.grp;(G[key]=G[key]||{rooms:[],Q:0,Tm:99,frz:0}).rooms.push(c);G[key].Q+=c.Q;G[key].Tm=Math.min(G[key].Tm,c.r.T);G[key].frz+=c.frz?c.Q:0});
+return Object.entries(G).map(([key,g])=>{
+const kwhp=g.Tm<=-10?1.5:g.Tm<=2?3:4,der=Math.max(.6,1-.012*Math.max(0,A-35));
+const hp=g.Q/(kwhp*der),n=hp>30?Math.ceil(hp/30):1,each=up(STD,hp/n);
+const iu=each*(ph3?.93:1.07)*1000/(k*(ph3?.85:.8)),ev=g.rooms.reduce((a,c)=>a+Math.max(.1,.03*c.Q),0),cd=Math.max(.2,.04*g.Q);
+const ifan=(ev+cd)*1000/(k*.7),df=g.frz*.3,idf=df*1000/k;
+const bc=up(BRK,1.5*iu),bf=up(BRK,1.25*ifan),bd=up(BRK,1.25*idf);
+const w=[];
+const ts=g.rooms.map(c=>c.r.T);
+if(Math.max(...ts)-Math.min(...ts)>8)w.push('اختلاف الحرارة بين غرف المجموعة كبير؛ يلزم صمام ضغط تبخير (EPR) لكل غرفة أعلى حرارة، والأفضل فصل الفريزر عن التبريد.');
+if(!ph3&&each>3)w.push('الكمبروسر أكبر من 3 حصان: يُنصح بنظام ثلاثي الأطوار.');
+return{key,g,hp,n,each,iu,bc,bf,bd,df,ifan,idf,ev,cd,w,solo:key[0]==='s'}})}
+
+function calc(){
+const cs=rooms.map(calcRoom),gs=group(cs);
+let h='';
+cs.forEach(c=>{
+const pm=panelM2(c),q=c.q,row=(l,v)=>`<tr><td>${l}</td><td class="n">${f(v/1000,2)} كيلوواط</td></tr>`;
+const gname=GRP[c.r.grp];
+h+=`<section><h2>${c.r.nm}</h2>${c.w.map(x=>`<div class="w">⚠ ${x}</div>`).join('')}
+<div class="big"><div class="kpi"><b>${f(pm)} م²</b><span>إجمالي البنل (جدران + سقف + أرضية)</span></div><div class="kpi"><b>${f(c.Q,2)} ك.و</b><span>القدرة التصميمية (${f(c.Q*3412,0)} BTU/س)</span></div>
+<div class="kpi"><b>${f(c.Vi,1)} م³</b><span>الحجم الداخلي</span></div>
+<div class="kpi"><b>${f(c.U,3)}</b><span>معامل الانتقال U (واط/م²·ك)</span></div>
+<div class="kpi"><b>${gname}</b><span>نظام الكمبروسر</span></div></div>
+<div class="scroll"><table><tr><th>بند الحمل (متوسط 24 ساعة)</th><th>القيمة</th></tr>
+${row('انتقال الحرارة عبر الجدران والسقف والأرضية',q.trans)}${c.sh||q.shared?row('انتقال حرارة عبر الجدار المشترك مع غرفة مجاورة',q.shared):''}
+${row('حرارة المنتج',q.prod)}${row('تسرب الهواء وفتح الباب',q.inf)}${row('الإضاءة',q.light)}${row('العمال',q.ppl)}
+<tr><th>المتوسط</th><th class="n">${f(c.q24,2)} كيلوواط</th></tr></table></div>
+<p class="note">القدرة التصميمية = المتوسط × (24 ÷ ساعات التشغيل) × معامل المراوح${c.frz?' والإذابة':''} × أمان 10%.</p>
+<h3>مستلزمات الغرفة</h3><div class="scroll"><table><tr><th>البند</th><th>الكمية</th><th>الوحدة</th><th>التكلفة التقريبية</th></tr>
+${bom(c).map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td>${b[2]}</td><td class="n">${fm(cost(b,c))}</td></tr>`).join('')}</table></div>
+<h3>قائمة القطع بالحبة والمتر</h3><div class="scroll"><table>${pcHead}${pcRows(pieces(c))}</table></div>${divHtml(c)}<p class="note">عرض لوح البنل 1 م، والمساحة = العدد × طول الحبة. قطع الزوايا واليو جنل مقاسة حسب كل جدار، وتُشترى عادة بأطوال 3 م حسب بند المستلزمات أعلاه.</p></section>`});
+h+=`<section><h2>الكمبروسرات والدائرة الكهربائية</h2>`;
+gs.forEach((s,j)=>{
+const names=s.g.rooms.map(c=>c.r.nm).join(' + ');
+h+=`<h3>${s.solo?'كمبروسر مستقل':'كمبروسر مشترك'}: ${names}</h3>${s.w.map(x=>`<div class="w">⚠ ${x}</div>`).join('')}
+<div class="big"><div class="kpi"><b>${s.n>1?s.n+' × ':''}${s.each} حصان</b><span>مطلوب ${f(s.hp,1)} حصان (سعة ${f(s.g.Q,2)} ك.و، تبخير عند أدنى حرارة ${s.g.Tm}°م)</span></div></div>
+<div class="scroll"><table><tr><th>الدائرة</th><th>التيار (أمبير)</th><th>القاطع</th><th>الكابل (نحاس)</th></tr>
+<tr><td>الكمبروسر${s.n>1?' (لكل واحد)':''}</td><td class="n">${f(s.iu,1)}</td><td class="n">${s.bc} أمبير</td><td>${cab(s.bc)}</td></tr>
+<tr><td>مراوح المبخرات والمكثف</td><td class="n">${f(s.ifan,1)}</td><td class="n">${s.bf} أمبير</td><td>${cab(s.bf)}</td></tr>
+${s.df?`<tr><td>سخانات الإذابة (${f(s.df,1)} ك.و، لا تعمل مع الكمبروسر)</td><td class="n">${f(s.idf,1)}</td><td class="n">${s.bd} أمبير</td><td>${cab(s.bd)}</td></tr>`:''}</table></div>${gasHtml(s)}`});
+h+=`</section>`;
+const T={};
+const add=(n,q,u,c)=>{const k=n+'|'+u;T[k]=T[k]||[n,0,u,0];T[k][1]+=q;T[k][3]+=c};
+cs.forEach(c=>bom(c).forEach(b=>add(b[0],+b[1],b[2],cost(b,c))));
+gs.forEach(s=>{add('وحدة تكثيف / كمبروسر '+s.each+' حصان',s.n,'وحدة',s.costU);add('غاز تبريد '+s.gas+' (شحنة تقريبية)',+f(s.charge,1),'كجم',s.costG);add('لوحة كهرباء وقواطع',1,'طقم',P.pan)});
+Object.keys(T).forEach(k=>{if(/^(زوايا|يو جنل|صاج مبزر)/.test(T[k][0]))delete T[k]});
+const tot={ext:0,int:0,u:0,chk:0},PN={w:0,r:0,f:0};
+cs.forEach(c=>{const D=divRows(c);tot.ext+=D[0][1]+D[1][1];tot.int+=D[2][1]+D[3][1]+D[4][1];tot.u+=D[5][1];tot.chk+=D[6][1];
+pieces(c).forEach(x=>{if(x[0].startsWith('بنل جدران'))PN.w+=x[4];else if(x[0].startsWith('بنل سقف'))PN.r+=x[4];else if(x[0].startsWith('بنل أرضية'))PN.f+=x[4]})});
+const AS=SH[0]*SH[1],nE=Math.ceil(tot.ext/3-1e-9),nI=Math.ceil(tot.int/6-1e-9),nU=Math.ceil(tot.u/3-1e-9),nC=Math.ceil(tot.chk/AS-1e-9);
+add('زوايا خارجية — إجمالي المشروع (قطع 3م)',nE,'قطعة',nE*P.ang);
+add('زوايا داخلية — إجمالي المشروع (قطع 6م)',nI,'قطعة',nI*P.ang6);
+add('يو جنل قاعدة — إجمالي المشروع (قطع 3م)',nU,'قطعة',nU*P.ucj);
+add('صاج مبزر 1.22×2.44م — إجمالي المشروع',nC,'حبة',nC*P.chk);
+const sorted=Object.values(T).map(v=>[v[0],Math.round(v[1]*100)/100,v[2],v[3]]);
+const mat=sorted.reduce((a,b)=>a+b[3],0),lab=mat*$('lab').value/100,vat=(mat+lab)*$('vat').value/100,grand=mat+lab+vat;
+h+=`<section><h2>إجمالي المشروع (${cs.length} ${cs.length>1?'غرف':'غرفة'}، ${gs.length} ${gs.length>1?'كمبروسرات':'كمبروسر'})</h2>
+<div class="big"><div class="kpi"><b>${f(cs.reduce((a,c)=>a+panelM2(c),0))} م²</b><span>إجمالي البنل لكل الغرف</span></div><div class="kpi"><b>${f(cs.reduce((a,c)=>a+c.Q,0),2)} ك.و</b><span>إجمالي القدرة التبريدية</span></div><div class="kpi"><b>${fm(grand)} ريال</b><span>الإجمالي التقريبي شامل التركيب والضريبة</span></div></div>
+<div class="scroll"><table><tr><th>البند</th><th>الكمية</th><th>الوحدة</th><th>التكلفة التقريبية (ريال)</th></tr>${sorted.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td>${b[2]}</td><td class="n">${fm(b[3])}</td></tr>`).join('')}
+<tr><th colspan="3">مجموع المواد والمعدات</th><th class="n">${fm(mat)}</th></tr>
+<tr><td colspan="3">التركيب والعمالة (${$('lab').value}%)</td><td class="n">${fm(lab)}</td></tr>
+<tr><td colspan="3">ضريبة القيمة المضافة (${$('vat').value}%)</td><td class="n">${fm(vat)}</td></tr>
+<tr><th colspan="3">الإجمالي التقريبي</th><th class="n">${fm(grand)}</th></tr></table></div></section>`;
+const sr=(n,t,sz,k,u,b)=>`<tr><${b?'th':'td'}>${n}</${b?'th':'td'}><td class="n">${f(t,2)} ${u}</td><td class="n">${sz}</td><td class="n">${k}</td></tr>`;
+h+=`<section><h2>ملخص المشروع بالمتر والحبة</h2><div class="scroll"><table><tr><th>البند</th><th>الإجمالي</th><th>طول الحبة</th><th>العدد (حبة)</th></tr>
+${sr('بنل الجدران (الأربعة)',PN.w,'—','—','م²')}${sr('بنل السقف',PN.r,'—','—','م²')}${sr('بنل الأرضية',PN.f,'—','—','م²')}${sr('إجمالي البنل',PN.w+PN.r+PN.f,'—','—','م²',1)}
+${sr('الزوايا الخارجية (رأسية + سقف) — كل الغرف',tot.ext,'3 م',nE,'م')}${sr('الزوايا الداخلية (رأسية + سقف + أرضية) — كل الغرف',tot.int,'6 م',nI,'م')}
+${sr('يو جنل القاعدة — كل الغرف',tot.u,'3 م',nU,'م')}${sr('الصاج المبزر — كل الغرف',tot.chk,f(AS,2)+' م²',nC,'م²')}</table></div>
+<p class="note">العدد = الإجمالي ÷ طول (أو مساحة) الحبة مقرَّباً لأعلى، محسوباً على إجمالي كل الغرف وليس لكل جدار.</p></section>`;
+const PA={};cs.forEach(c=>pieces(c).forEach(x=>{const k=x[0]+'|'+x[2];PA[k]=PA[k]||[x[0],0,x[2],0,x[4]==null?null:0];PA[k][1]+=x[1];PA[k][3]+=x[3];if(x[4]!=null)PA[k][4]+=x[4]}));
+h+=`<section><h2>قائمة قطع المشروع بالحبة والمتر</h2><div class="scroll"><table>${pcHead}${pcRows(Object.values(PA))}</table></div></section>`;
+$('out').innerHTML=h}
+
+document.addEventListener('input',e=>{
+const el=e.target,k=el.dataset.k,box=el.closest('.room');
+if(box&&k){const r=rooms[+box.dataset.i];r[k]=k==='nm'||k==='fl'||k==='grp'||k==='prod'?el.value:k==='conn'?(el.checked?1:0):parseFloat(el.value)||0;if(k==='nm')return;calc()}
+else if(['amb','rh','run','ph','gas','lab','vat'].includes(el.id)||el.dataset.p){if(el.dataset.p)P[el.dataset.p]=parseFloat(el.value)||0;calc()}});
+document.addEventListener('click',e=>{if(e.target.dataset.del!==undefined){rooms.splice(+e.target.dataset.del,1);rooms[0].conn=0;draw()}});
+$('add').onclick=()=>{rooms.push(def(rooms.length+1));draw()};
+const PL=[['p50','بنل 50مم','ر.س/م²',38],['p75','بنل 75مم','ر.س/م²',46],['p100','بنل 100مم','ر.س/م²',55],['p120','بنل 120مم','ر.س/م²',65],['p150','بنل 150مم','ر.س/م²',80],['ang','زاوية خارجية 3م','ر.س/قطعة',25],['ang6','زاوية داخلية 6م','ر.س/قطعة',45],['ucj','يو جنل 3م','ر.س/قطعة',30],['chk','صاج مبزر حبة 1.22×2.44م','ر.س/حبة',240],['dr','باب تبريد لكل 1م عرض','ر.س',1600],['drf','باب فريزر بسخان لكل 1م عرض','ر.س',2500],['sil','سيليكون','ر.س/أنبوب',15],['foam','فوم PU','ر.س/عبوة',22],['scr','براغي','ر.س/قطعة',.3],['led','كشاف LED','ر.س',45],['curt','ستارة PVC','ر.س/طقم',350],['ctl','كنترولر رقمي','ر.س',150],['evc','مبخر تبريد','ر.س لكل ك.و',1000],['evf','مبخر فريزر','ر.س لكل ك.و',1400],['kit','طقم صمام تمدد وملحقاته','ر.س',250],['drn','تصريف عادي','ر.س',80],['drnf','تصريف بسخان','ر.س',220],['vent','صمام تعادل ضغط','ر.س',180],['cu','مواسير نحاس وعزل','ر.س/م',45],['wir','كابلات وتمديدات','ر.س/غرفة',400],['pan','لوحة كهرباء وقواطع','ر.س/مجموعة',1200],['ucc','وحدة تكثيف تبريد','ر.س لكل حصان',3200],['ucf','وحدة تكثيف فريزر','ر.س لكل حصان',4500],['ub','أساس سعر وحدة التكثيف','ر.س',1500],['gR404A','غاز R404A','ر.س/كجم',60],['gR134a','غاز R134a','ر.س/كجم',40],['gR449A','غاز R449A','ر.س/كجم',70]];
+const P=Object.fromEntries(PL.map(x=>[x[0],x[3]]));
+$('prices').innerHTML=PL.map(([k,l,u,v])=>`<label>${l} (${u})<input type="number" data-p="${k}" value="${v}" step="any"></label>`).join('');
+const panelM2=c=>bom(c).filter(b=>b[0].startsWith('بنل')).reduce((a,b)=>a+ +b[1],0);
+const fm=x=>Math.round(x).toLocaleString('en-US');
+function cost(b,c){const n=b[0],q=+b[1],r=c.r,m=[
+['بنل',()=>q*P['p'+r.t]],['زوايا داخلية',()=>q*P.ang6],['زوايا',()=>q*P.ang],['يو جنل',()=>q*P.ucj],['صاج',()=>q*P.chk],
+['باب',()=>P[c.frz?'drf':'dr']*r.dw],['سيليكون',()=>q*P.sil],['فوم',()=>q*P.foam],['براغي',()=>q*P.scr],['كشاف',()=>q*P.led],['ستارة',()=>q*P.curt],['كنترولر',()=>q*P.ctl],
+['مبخر',()=>c.Q*P[c.frz?'evf':'evc']],['صمام تمدد',()=>P.kit],['خط تصريف',()=>P[c.frz?'drnf':'drn']],['صمام تعادل',()=>P.vent],['كابلات',()=>P.wir],['مواسير',()=>q*P.cu]].find(x=>n.startsWith(x[0]));
+return m?m[1]():0}
+const _b=bom;bom=function(c){const B=_b(c);B.push(['كابلات وتمديدات كهربائية',1,'طقم']);B.push(['مواسير نحاس وعزل (سحب + سائل)',c.r.ln,'م']);return B};
+const DEN={R404A:1,R134a:1.19,R449A:1.05},CYL={R404A:10.9,R134a:13.6,R449A:11.3};
+const _g=group;group=function(cs){const gs=_g(cs),sel=$('gas').value;
+gs.forEach(s=>{const gas=sel==='auto'?(s.g.Tm>=5?'R134a':'R404A'):sel;let kg=.3*s.g.Q;s.lines=[];
+s.g.rooms.forEach(c=>{const eq=c.r.T<=-10?c.Q*1.6:c.Q;
+const lq=eq<=3?['3/8"',.05]:eq<=8?['1/2"',.1]:eq<=16?['5/8"',.16]:['7/8"',.31];
+const sc=eq<=2?'5/8"':eq<=4?'3/4"':eq<=7?'7/8"':eq<=12?'1-1/8"':eq<=20?'1-3/8"':'1-5/8"';
+kg+=c.r.ln*lq[1]*DEN[gas];s.lines.push([c.r.nm,lq[0],sc,c.r.ln])});
+s.gas=gas;s.charge=kg;s.cyl=Math.ceil(kg*1.1/CYL[gas]);
+s.costU=(P[s.g.Tm<=-10?'ucf':'ucc']*s.each+P.ub)*s.n;s.costG=kg*P['g'+gas]});return gs};
+function gasHtml(s){return `<h3>شحنة الغاز والمواسير</h3><div class="big"><div class="kpi"><b>${f(s.charge,1)} كجم</b><span>${s.gas} — شحنة تقريبية (${s.cyl} ${s.cyl>1?'اسطوانات':'اسطوانة'})</span></div></div>
+<div class="scroll"><table><tr><th>الغرفة</th><th>خط السائل</th><th>خط السحب</th><th>الطول</th></tr>${s.lines.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td class="n">${l[3]} م</td></tr>`).join('')}</table></div>
+<p class="note">الشحنة تقديرية للتجهيز وتُضبط فعلياً بالضغوط والسايت جلاس ومواصفات الوحدة. مقاسات المواسير (نحاس) لأطوال حتى 15 م تقريباً؛ للأطوال الأكبر يُراجع المقاس.</p>`}
+draw();
+</script>
+</body>
+</html>
